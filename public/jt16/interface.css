@@ -1,0 +1,78 @@
+/* Scope JT 16 to the rendered UI. Leave Turbo visibility, status colors and form behavior intact. */
+:root[data-jt-theme] {
+  --control: 28px;
+  --row-action: 24px;
+  --brand-ink: var(--jt-text-main);
+  --brand-muted: var(--jt-text-quiet);
+  --brand-paper: var(--jt-bg-page);
+  --brand-surface: var(--jt-bg-panel);
+  --brand-line: var(--jt-border-soft);
+  --brand-teal: var(--jt-action-base);
+  --brand-teal-dark: var(--jt-action-hover);
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+body:is(.jt-ops,.jt-public) { background: var(--jt-bg-page); color: var(--jt-text-main); font: var(--jt-font-body); }
+body :is(a, button, input, textarea, summary, select):focus-visible { outline: 2px solid var(--jt-border-focus); outline-offset: 2px; }
+.jt-bar { padding-block: 6px; margin-bottom: 12px; background: var(--jt-bg-panel); box-shadow: none; border-color: var(--jt-border-soft); }
+.jt-bar > div, .jt-ops main { padding-inline: 12px; }
+.jt-bar > div, .jt-bar nav { gap: 4px 12px; }
+.jt-bar > div > a { gap: 7px; }
+.jt-bar > div > a, .jt-bar nav a { min-height: var(--control); }
+.jt-bar nav a { padding-block: 4px; gap: 5px; color: var(--jt-text-link); font: var(--jt-font-label); }
+.jt-bar nav a:hover, .jt-bar nav a[aria-current="page"] { border-color: var(--jt-selection-edge); }
+.jt-bar nav a[aria-current="page"] { color: var(--jt-selection-text); }
+.jt-bar img { height: 26px; width: auto; }
+.jt-page-heading { gap: 6px 12px; margin-bottom: 10px; }
+.jt-page-heading h1 { font: var(--jt-font-title); color: var(--jt-text-main); margin-top: 0; overflow-wrap: anywhere; }
+.jt-page-heading p { font: var(--jt-font-small); color: var(--jt-text-quiet); }
+.jt-page-heading > div { min-width: 0; max-width: 100%; }
+.jt-page-heading :is(a, button, select), .jt-ops main :is(button, input[type=submit], a.rounded-sm),
+.jt-public a.rounded-sm {
+  min-height: var(--control);
+  max-width: 100%;
+  font: var(--jt-font-label);
+  padding: 4px 9px;
+  border-radius: 3px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.jt-ops main :is(a, button, input):is(.bg-slate-900,.bg-orange-600) { background: var(--jt-action-base); color: var(--jt-action-label); }
+.jt-ops main :is(a, button, input):is(.bg-slate-900,.bg-orange-600):hover { background: var(--jt-action-hover); }
+.jt-ops main :is(th, td) { padding: 6px 10px; }
+.jt-ops main :is(tr, .group) :is(button, a.rounded-sm) { min-height: var(--row-action); padding: 2px 7px; }
+.jt-ops main :is(.gap-6, .gap-8) { gap: 12px; }
+.jt-ops main section:has(> table) { overflow-x: auto; }
+.jt-ops main :is(section, form, .group) { min-width: 0; }
+.jt-ops main :is(.group.px-6, #conversations ~ .border-t) { padding: 8px 12px; gap: 6px; flex-wrap: wrap; }
+.jt-ops main .group > a { min-width: 0; overflow-wrap: anywhere; flex-wrap: wrap; gap: 4px 10px; }
+.jt-ops main .group > a > div:first-child { min-width: 0; }
+.jt-ops main .group .space-y-2 > div { flex-wrap: wrap; gap: 4px 8px; }
+.jt-ops :is(code, pre, time, kbd, samp, .font-mono) { font-family: "IBM Plex Mono", monospace; }
+.jt-empty { padding: 12px; font: var(--jt-font-small); color: var(--jt-text-quiet); }
+.jt-empty a { display: inline-flex; align-items: center; min-height: var(--control); color: var(--jt-text-link); text-decoration: underline; }
+#conversations:has(> *) + .jt-empty { display: none; }
+@media (max-width: 700px), (pointer: coarse) {
+  :root[data-jt-theme] { --control: 36px; --row-action: 36px; }
+  .jt-bar { position: static; margin-bottom: 8px; }
+  .jt-bar nav { gap: 0 10px; }
+  .jt-ops .jt-page-heading form { max-width: 100%; }
+  .jt-ops main .group > a > div:first-child { flex-basis: 100%; }
+  .jt-ops main :is(input:not([type=submit]), select, textarea) { font-size: 1rem; }
+}
+
+/* Athena keeps its own logo and status colors. Use Circuit on short labels only. */
+.jt-public > section:first-child > div { padding-block: 6px; }
+.jt-public nav, .jt-public nav > div { gap: 4px 12px; }
+.jt-public nav img { height: 28px; }
+.jt-public nav a { display: inline-flex; align-items: center; min-height: var(--control); font: var(--jt-font-label); }
+.jt-public > section > div { padding-block: clamp(16px, 3vw, 32px); }
+.jt-public > section:nth-of-type(2) > div { gap: 16px; }
+.jt-public h1 { margin-top: 8px; font: 600 clamp(1.625rem, 3vw, 2.5rem)/1.1 "IBM Plex Sans", sans-serif; letter-spacing: -.03em; }
+.jt-public h1 + p { margin-top: 10px; font: var(--jt-font-body); }
+.jt-public h1 ~ .flex { margin-top: 12px; gap: 6px; }
+.jt-public .brand-kicker { font: 400 1rem/1.25 "JT Circuit", monospace; letter-spacing: 0; }
+.jt-ops .jt-page-heading h1 { font: 400 1.25rem/1.3 "JT Circuit", "IBM Plex Sans", sans-serif; }
+.jt-ops .brand-panel { padding: 10px 12px; }
+.jt-ops .grid { gap: 10px; }
+.jt-ops .grid > * { min-width: 0; overflow-wrap: anywhere; }
+.jt-public .grid > * { min-width: 0; }
