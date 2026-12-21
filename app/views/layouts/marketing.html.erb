@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" data-jt-theme="day">
   <head>
+    <meta charset="utf-8">
     <title><%= content_for(:title) || "Athena" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,16 +15,15 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <link rel="stylesheet" href="/jt16/components/jt16.css" data-turbo-track="reload">
+    <link rel="stylesheet" href="/jt16/interface.css" data-turbo-track="reload">
     <%= javascript_importmap_tags %>
   </head>
 
-  <body class="min-h-screen bg-[#f7f7f2] text-[#182023] antialiased">
+  <body class="jt-public min-h-screen bg-[#f7f7f2] text-[#182023] antialiased">
     <%= yield %>
   </body>
 </html>
